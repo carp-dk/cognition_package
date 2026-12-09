@@ -12,7 +12,7 @@ dependencies:
     sdk: flutter
 
   carp_serializable: ^3.0.0
-  research_package: ^4.0.0
+  research_package: ^4.0.2
   json_annotation: ^4.12.0
   just_audio: ^0.9.34
   reorderables: ^0.6.0
@@ -32,7 +32,7 @@ dev_dependencies:
   #   path: ../research.package/
 
 # auto generate json code (.g files) with:
-#   dart run build_runner build --delete-conflicting-outputs
+#   dart run build_runner build
 
 flutter:
   uses-material-design: true

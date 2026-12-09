@@ -1,0 +1,10 @@
+# Only generate code for this package's own sources. The default sources
+# include example/**, and once the example app has been built for iOS,
+# example/ios/.symlinks/plugins/ links into the pub cache - so json_serializable
+# would run over third-party plugin code (pigeon files, mock tests) and fail on
+# their annotations.
+targets:
+  $default:
+    sources:
+      exclude:
+        - example/**

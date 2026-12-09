@@ -1,5 +1,9 @@
 ## 1.10.2
 
+### Added
+
+- CI/CD and automated release pipeline
+
 ### Fixed
 
 - Fix [#42](https://github.com/carp-dk/cognition_package/issues/42): new `RPStroopEffectActivity.waitForAnswer` option which waits for the answer before showing the next word. Default is `false`, which keeps the fixed pace
