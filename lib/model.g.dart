@@ -211,6 +211,7 @@ RPStroopEffectActivity _$RPStroopEffectActivityFromJson(
         lengthOfTest: (json['lengthOfTest'] as num?)?.toInt() ?? 40,
         displayTime: (json['displayTime'] as num?)?.toInt() ?? 1000,
         delayTime: (json['delayTime'] as num?)?.toInt() ?? 750,
+        waitForAnswer: json['waitForAnswer'] as bool? ?? false,
       )
       ..$type = json['__type'] as String?
       ..title = json['title'] as String
@@ -240,6 +241,7 @@ Map<String, dynamic> _$RPStroopEffectActivityToJson(
   val['lengthOfTest'] = instance.lengthOfTest;
   val['displayTime'] = instance.displayTime;
   val['delayTime'] = instance.delayTime;
+  val['waitForAnswer'] = instance.waitForAnswer;
   return val;
 }
 
