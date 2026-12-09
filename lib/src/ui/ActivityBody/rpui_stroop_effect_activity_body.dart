@@ -35,12 +35,17 @@ class RPUIStroopEffectActivityBodyState
   int wColorIndex = 0;
   final _random = Random();
 
+  /// The pause before the next word, or the time left of the word shown.
+  /// Not active while waiting for an answer.
   Timer pulseTimer = Timer(const Duration(seconds: 0), () {});
+
+  /// Ends the test after [RPStroopEffectActivity.lengthOfTest] seconds.
+  Timer? testTimer;
 
   //bool testLive = false; //test going on, screen flag
   //bool testBegin = true; //pre test screen flag
-  bool disableButton = false; //makes sure spamming doesn't disturb the test
-  bool clicked = false; //boolean to track if the user taps an answer in time
+  bool disableButton = true; //no word to answer - between words, or test over
+  bool clicked = false; //boolean to track if the user answered the word
   late List<String> possColorsString = [
     'BLUE',
     'GREEN',
@@ -89,80 +94,89 @@ class RPUIStroopEffectActivityBodyState
         activityStatus = ActivityStatus.Test;
       });
     }
-    Timer(Duration(seconds: widget.activity.lengthOfTest), () {
-      //when time is up, change window and set result
+    testTimer?.cancel();
+    testTimer = Timer(Duration(seconds: widget.activity.lengthOfTest), () {
+      //when time is up, stop the words and set the result
+      pulseTimer.cancel();
+      disableButton = true;
       widget.eventLogger.testEnded();
-      if (mounted) {
-        setState(() {});
-        widget.onResultChange({
-          'mistakes': mistakes,
-          'correct taps': correctTaps,
-        });
-        if (widget.activity.includeResults) {
-          widget.eventLogger.resultsShown();
-          setState(() {
-            activityStatus = ActivityStatus.Result;
-          });
-        }
+      widget.onResultChange({
+        'mistakes': mistakes,
+        'correct taps': correctTaps,
+      });
+      if (widget.activity.includeResults) {
+        widget.eventLogger.resultsShown();
       }
+      setState(() {
+        activityStatus = ActivityStatus.Result;
+      });
     });
     wordPulse();
   }
 
-  void wordPulse() async {
-    //control pulsation of words and pause between them
-    disableButton = true;
+  /// Shows the next word after a pause of [RPStroopEffectActivity.delayTime]
+  /// ms, for [RPStroopEffectActivity.displayTime] ms.
+  void wordPulse() {
     pulseTimer.cancel();
-    //make sure window is mounted and that test is live before setting state.
-    if (mounted && activityStatus == ActivityStatus.Test) {
+    if (!mounted || activityStatus != ActivityStatus.Test) return;
+    setState(() {
+      disableButton = true; //nothing to answer during the pause
+      cWord = '----';
+      wColor = Colors.black;
+    }); //the feedback on the buttons stays during the pause
+    pulseTimer = Timer(
+      Duration(milliseconds: widget.activity.delayTime),
+      _showWord,
+    );
+  }
+
+  void _showWord() {
+    setState(() {
+      cWordIndex = _random.nextInt(possColorsString.length);
+      wColorIndex = _random.nextInt(possColors.length);
+      cWord = possColorsString[cWordIndex];
+      wColor = possColors[wColorIndex]; //pick word and color for display
+      backgroundButtons = [
+        Colors.white,
+        Colors.white,
+        Colors.white,
+        Colors.white,
+      ]; //reset feedback
+      clicked = false;
+      disableButton = false; //make buttons tap-able
+    });
+    pulseTimer = Timer(
+      Duration(milliseconds: widget.activity.displayTime),
+      _hideWord,
+    );
+  }
+
+  /// The word has been displayed for [RPStroopEffectActivity.displayTime] ms.
+  void _hideWord() {
+    if (clicked) return wordPulse();
+    if (widget.activity.waitForAnswer) {
+      //hide the word, and wait for the answer before the next word
       setState(() {
         cWord = '----';
         wColor = Colors.black;
-        backgroundButtons = [
-          Colors.white,
-          Colors.white,
-          Colors.white,
-          Colors.white,
-        ]; //reset feedback
       });
-      await Future<dynamic>.delayed(
-        Duration(milliseconds: widget.activity.delayTime),
-      ); //delay before showing next word
-      if (mounted && activityStatus == ActivityStatus.Test) {
-        setState(() {
-          cWordIndex = _random.nextInt(possColorsString.length);
-          wColorIndex = _random.nextInt(possColors.length);
-          cWord = possColorsString[cWordIndex];
-          wColor = possColors[wColorIndex]; //pick word and color for display
-        });
-      }
-      disableButton = false; //make buttons tap-able
+      return;
     }
-
-    pulseTimer = Timer(Duration(milliseconds: widget.activity.displayTime), () {
-      if (activityStatus == ActivityStatus.Test) {
-        if (!clicked) {
-          //if tap doesnt happen in time, count is a mistake.
-          mistakes++;
-          totalWords++;
-          // totalWords = totalWords + mistakes + correctTaps;
-          // totalWords = mistakes + correctTaps;
-          String widgetNoTapColor = possColorsString[wColorIndex];
-          widget.eventLogger.addWrongGesture(
-            'Button tap',
-            'No color tapped. The color was $widgetNoTapColor. The word spelled $cWord. Total words passed: $totalWords',
-          );
-        } else {
-          clicked = false;
-        }
-        wordPulse();
-      }
-    }); //call wordPulse recursively for periodic timer effect
+    //if tap doesnt happen in time, count is a mistake.
+    mistakes++;
+    totalWords++;
+    String widgetNoTapColor = possColorsString[wColorIndex];
+    widget.eventLogger.addWrongGesture(
+      'Button tap',
+      'No color tapped. The color was $widgetNoTapColor. The word spelled $cWord. Total words passed: $totalWords',
+    );
+    wordPulse();
   }
 
   @override
   void dispose() {
     pulseTimer.cancel();
+    testTimer?.cancel();
     super.dispose();
   }
 
@@ -277,18 +291,20 @@ class RPUIStroopEffectActivityBodyState
                     style: const TextStyle(fontSize: 22),
                     textAlign: TextAlign.center,
                   ),
-                  Text(
-                    '${locale?.translate('stroop.correct_answers') ?? "Correct"}: $correctTaps',
-                    style: const TextStyle(fontSize: 22),
-                    textAlign: TextAlign.center,
-                  ),
-                  Text(
-                    '${locale?.translate('stroop.mistakes_made') ?? "Wrong"}: $mistakes',
-                    style: const TextStyle(fontSize: 22),
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 20,
-                    textAlign: TextAlign.center,
-                  ),
+                  if (widget.activity.includeResults) ...[
+                    Text(
+                      '${locale?.translate('stroop.correct_answers') ?? "Correct"}: $correctTaps',
+                      style: const TextStyle(fontSize: 22),
+                      textAlign: TextAlign.center,
+                    ),
+                    Text(
+                      '${locale?.translate('stroop.mistakes_made') ?? "Wrong"}: $mistakes',
+                      style: const TextStyle(fontSize: 22),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 20,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                 ],
               ),
             ],
@@ -311,38 +327,34 @@ class RPUIStroopEffectActivityBodyState
         color:
             backgroundButtons[buttonNum], //set background on buttons for feedback
         onPressed: () {
+          if (disableButton) return;
+          disableButton = true; //one answer per word
+          clicked = true;
           String widgetTapColor = possColorsString[wColorIndex];
-          if (!disableButton) {
-            clicked = true;
-            if (wColor == possColors[buttonNum]) {
-              //if a button was pressed, produce new word
-              correctTaps++;
-              totalWords++;
-              if (mounted && activityStatus == ActivityStatus.Test) {
-                setState(() {
-                  backgroundButtons[buttonNum] =
-                      Colors.green; //set feedback color
-                });
-                widget.eventLogger.addCorrectGesture(
-                  'Button tap',
-                  'Correct color tapped. The color was $widgetTapColor and the word spelled $cWord. Total words passed: $totalWords',
-                );
-              }
-            } else {
-              mistakes++;
-              totalWords++;
-              if (mounted && activityStatus == ActivityStatus.Test) {
-                setState(() {
-                  backgroundButtons[buttonNum] = Colors.red;
-                });
-                widget.eventLogger.addWrongGesture(
-                  'Button tap',
-                  'Incorrect color tapped. The color tapped was $buttonCode but should have been $widgetTapColor. The word spelled $cWord. Total words passed: $totalWords',
-                );
-              }
-            }
-            //wordPulse(); //this one instantly give new word if something is clicked.
+          //cWord and wColor are blanked once a word waiting for an answer hides
+          String word = possColorsString[cWordIndex];
+          totalWords++;
+          if (wColorIndex == buttonNum) {
+            correctTaps++;
+            setState(() {
+              backgroundButtons[buttonNum] = Colors.green; //set feedback color
+            });
+            widget.eventLogger.addCorrectGesture(
+              'Button tap',
+              'Correct color tapped. The color was $widgetTapColor and the word spelled $word. Total words passed: $totalWords',
+            );
+          } else {
+            mistakes++;
+            setState(() {
+              backgroundButtons[buttonNum] = Colors.red;
+            });
+            widget.eventLogger.addWrongGesture(
+              'Button tap',
+              'Incorrect color tapped. The color tapped was $buttonCode but should have been $widgetTapColor. The word spelled $word. Total words passed: $totalWords',
+            );
           }
+          //the word was hidden and waiting for this answer - on to the next one
+          if (!pulseTimer.isActive) wordPulse();
         },
         child: FittedBox(
           fit: BoxFit.fitWidth,

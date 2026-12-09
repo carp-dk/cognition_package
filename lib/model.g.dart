@@ -18,29 +18,22 @@ RPCorsiBlockTappingActivity _$RPCorsiBlockTappingActivityFromJson(
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
 Map<String, dynamic> _$RPCorsiBlockTappingActivityToJson(
   RPCorsiBlockTappingActivity instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'title': instance.title,
+  'text': ?instance.text,
+  'optional': instance.optional,
+  'footnote': ?instance.footnote,
+  'nextButtonText': ?instance.nextButtonText,
+  'includeInstructions': instance.includeInstructions,
+  'includeResults': instance.includeResults,
+};
 
 RPLetterTappingActivity _$RPLetterTappingActivityFromJson(
   Map<String, dynamic> json,
@@ -54,29 +47,22 @@ RPLetterTappingActivity _$RPLetterTappingActivityFromJson(
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
 Map<String, dynamic> _$RPLetterTappingActivityToJson(
   RPLetterTappingActivity instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'title': instance.title,
+  'text': ?instance.text,
+  'optional': instance.optional,
+  'footnote': ?instance.footnote,
+  'nextButtonText': ?instance.nextButtonText,
+  'includeInstructions': instance.includeInstructions,
+  'includeResults': instance.includeResults,
+};
 
 RPPairedAssociatesLearningActivity _$RPPairedAssociatesLearningActivityFromJson(
   Map<String, dynamic> json,
@@ -91,30 +77,23 @@ RPPairedAssociatesLearningActivity _$RPPairedAssociatesLearningActivityFromJson(
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
 Map<String, dynamic> _$RPPairedAssociatesLearningActivityToJson(
   RPPairedAssociatesLearningActivity instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  val['maxTestDuration'] = instance.maxTestDuration;
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'title': instance.title,
+  'text': ?instance.text,
+  'optional': instance.optional,
+  'footnote': ?instance.footnote,
+  'nextButtonText': ?instance.nextButtonText,
+  'includeInstructions': instance.includeInstructions,
+  'includeResults': instance.includeResults,
+  'maxTestDuration': instance.maxTestDuration,
+};
 
 RPRapidVisualInfoProcessingActivity
 _$RPRapidVisualInfoProcessingActivityFromJson(Map<String, dynamic> json) =>
@@ -134,32 +113,25 @@ _$RPRapidVisualInfoProcessingActivityFromJson(Map<String, dynamic> json) =>
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
 Map<String, dynamic> _$RPRapidVisualInfoProcessingActivityToJson(
   RPRapidVisualInfoProcessingActivity instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  val['interval'] = instance.interval;
-  val['lengthOfTest'] = instance.lengthOfTest;
-  val['sequence'] = instance.sequence;
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'title': instance.title,
+  'text': ?instance.text,
+  'optional': instance.optional,
+  'footnote': ?instance.footnote,
+  'nextButtonText': ?instance.nextButtonText,
+  'includeInstructions': instance.includeInstructions,
+  'includeResults': instance.includeResults,
+  'interval': instance.interval,
+  'lengthOfTest': instance.lengthOfTest,
+  'sequence': instance.sequence,
+};
 
 RPReactionTimeActivity _$RPReactionTimeActivityFromJson(
   Map<String, dynamic> json,
@@ -175,31 +147,24 @@ RPReactionTimeActivity _$RPReactionTimeActivityFromJson(
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
 Map<String, dynamic> _$RPReactionTimeActivityToJson(
   RPReactionTimeActivity instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  val['lengthOfTest'] = instance.lengthOfTest;
-  val['switchInterval'] = instance.switchInterval;
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'title': instance.title,
+  'text': ?instance.text,
+  'optional': instance.optional,
+  'footnote': ?instance.footnote,
+  'nextButtonText': ?instance.nextButtonText,
+  'includeInstructions': instance.includeInstructions,
+  'includeResults': instance.includeResults,
+  'lengthOfTest': instance.lengthOfTest,
+  'switchInterval': instance.switchInterval,
+};
 
 RPStroopEffectActivity _$RPStroopEffectActivityFromJson(
   Map<String, dynamic> json,
@@ -211,37 +176,32 @@ RPStroopEffectActivity _$RPStroopEffectActivityFromJson(
         lengthOfTest: (json['lengthOfTest'] as num?)?.toInt() ?? 40,
         displayTime: (json['displayTime'] as num?)?.toInt() ?? 1000,
         delayTime: (json['delayTime'] as num?)?.toInt() ?? 750,
+        waitForAnswer: json['waitForAnswer'] as bool? ?? false,
       )
       ..$type = json['__type'] as String?
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
 Map<String, dynamic> _$RPStroopEffectActivityToJson(
   RPStroopEffectActivity instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  val['lengthOfTest'] = instance.lengthOfTest;
-  val['displayTime'] = instance.displayTime;
-  val['delayTime'] = instance.delayTime;
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'title': instance.title,
+  'text': ?instance.text,
+  'optional': instance.optional,
+  'footnote': ?instance.footnote,
+  'nextButtonText': ?instance.nextButtonText,
+  'includeInstructions': instance.includeInstructions,
+  'includeResults': instance.includeResults,
+  'lengthOfTest': instance.lengthOfTest,
+  'displayTime': instance.displayTime,
+  'delayTime': instance.delayTime,
+  'waitForAnswer': instance.waitForAnswer,
+};
 
 RPTappingActivity _$RPTappingActivityFromJson(Map<String, dynamic> json) =>
     RPTappingActivity(
@@ -254,28 +214,22 @@ RPTappingActivity _$RPTappingActivityFromJson(Map<String, dynamic> json) =>
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
-Map<String, dynamic> _$RPTappingActivityToJson(RPTappingActivity instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  val['lengthOfTest'] = instance.lengthOfTest;
-  return val;
-}
+Map<String, dynamic> _$RPTappingActivityToJson(RPTappingActivity instance) =>
+    <String, dynamic>{
+      '__type': ?instance.$type,
+      'identifier': instance.identifier,
+      'title': instance.title,
+      'text': ?instance.text,
+      'optional': instance.optional,
+      'footnote': ?instance.footnote,
+      'nextButtonText': ?instance.nextButtonText,
+      'includeInstructions': instance.includeInstructions,
+      'includeResults': instance.includeResults,
+      'lengthOfTest': instance.lengthOfTest,
+    };
 
 RPTrailMakingActivity _$RPTrailMakingActivityFromJson(
   Map<String, dynamic> json,
@@ -292,30 +246,23 @@ RPTrailMakingActivity _$RPTrailMakingActivityFromJson(
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
 Map<String, dynamic> _$RPTrailMakingActivityToJson(
   RPTrailMakingActivity instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  val['trailType'] = _$TrailTypeEnumMap[instance.trailType]!;
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'title': instance.title,
+  'text': ?instance.text,
+  'optional': instance.optional,
+  'footnote': ?instance.footnote,
+  'nextButtonText': ?instance.nextButtonText,
+  'includeInstructions': instance.includeInstructions,
+  'includeResults': instance.includeResults,
+  'trailType': _$TrailTypeEnumMap[instance.trailType]!,
+};
 
 const _$TrailTypeEnumMap = {TrailType.A: 'A', TrailType.B: 'B'};
 
@@ -331,29 +278,23 @@ RPFlankerActivity _$RPFlankerActivityFromJson(Map<String, dynamic> json) =>
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
-Map<String, dynamic> _$RPFlankerActivityToJson(RPFlankerActivity instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  val['lengthOfTest'] = instance.lengthOfTest;
-  val['numberOfCards'] = instance.numberOfCards;
-  return val;
-}
+Map<String, dynamic> _$RPFlankerActivityToJson(RPFlankerActivity instance) =>
+    <String, dynamic>{
+      '__type': ?instance.$type,
+      'identifier': instance.identifier,
+      'title': instance.title,
+      'text': ?instance.text,
+      'optional': instance.optional,
+      'footnote': ?instance.footnote,
+      'nextButtonText': ?instance.nextButtonText,
+      'includeInstructions': instance.includeInstructions,
+      'includeResults': instance.includeResults,
+      'lengthOfTest': instance.lengthOfTest,
+      'numberOfCards': instance.numberOfCards,
+    };
 
 RPPictureSequenceMemoryActivity _$RPPictureSequenceMemoryActivityFromJson(
   Map<String, dynamic> json,
@@ -370,32 +311,25 @@ RPPictureSequenceMemoryActivity _$RPPictureSequenceMemoryActivityFromJson(
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
 Map<String, dynamic> _$RPPictureSequenceMemoryActivityToJson(
   RPPictureSequenceMemoryActivity instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  val['lengthOfTest'] = instance.lengthOfTest;
-  val['numberOfTests'] = instance.numberOfTests;
-  val['numberOfPics'] = instance.numberOfPics;
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'title': instance.title,
+  'text': ?instance.text,
+  'optional': instance.optional,
+  'footnote': ?instance.footnote,
+  'nextButtonText': ?instance.nextButtonText,
+  'includeInstructions': instance.includeInstructions,
+  'includeResults': instance.includeResults,
+  'lengthOfTest': instance.lengthOfTest,
+  'numberOfTests': instance.numberOfTests,
+  'numberOfPics': instance.numberOfPics,
+};
 
 RPWordRecallActivity _$RPWordRecallActivityFromJson(
   Map<String, dynamic> json,
@@ -411,31 +345,24 @@ RPWordRecallActivity _$RPWordRecallActivityFromJson(
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
 Map<String, dynamic> _$RPWordRecallActivityToJson(
   RPWordRecallActivity instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  val['lengthOfTest'] = instance.lengthOfTest;
-  val['numberOfTests'] = instance.numberOfTests;
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'title': instance.title,
+  'text': ?instance.text,
+  'optional': instance.optional,
+  'footnote': ?instance.footnote,
+  'nextButtonText': ?instance.nextButtonText,
+  'includeInstructions': instance.includeInstructions,
+  'includeResults': instance.includeResults,
+  'lengthOfTest': instance.lengthOfTest,
+  'numberOfTests': instance.numberOfTests,
+};
 
 RPDelayedRecallActivity _$RPDelayedRecallActivityFromJson(
   Map<String, dynamic> json,
@@ -451,31 +378,24 @@ RPDelayedRecallActivity _$RPDelayedRecallActivityFromJson(
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
 Map<String, dynamic> _$RPDelayedRecallActivityToJson(
   RPDelayedRecallActivity instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  val['lengthOfTest'] = instance.lengthOfTest;
-  val['numberOfTests'] = instance.numberOfTests;
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'title': instance.title,
+  'text': ?instance.text,
+  'optional': instance.optional,
+  'footnote': ?instance.footnote,
+  'nextButtonText': ?instance.nextButtonText,
+  'includeInstructions': instance.includeInstructions,
+  'includeResults': instance.includeResults,
+  'lengthOfTest': instance.lengthOfTest,
+  'numberOfTests': instance.numberOfTests,
+};
 
 RPVisualArrayChangeActivity _$RPVisualArrayChangeActivityFromJson(
   Map<String, dynamic> json,
@@ -493,33 +413,26 @@ RPVisualArrayChangeActivity _$RPVisualArrayChangeActivityFromJson(
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
 Map<String, dynamic> _$RPVisualArrayChangeActivityToJson(
   RPVisualArrayChangeActivity instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  val['lengthOfTest'] = instance.lengthOfTest;
-  val['numberOfTests'] = instance.numberOfTests;
-  val['numberOfShapes'] = instance.numberOfShapes;
-  val['waitTime'] = instance.waitTime;
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'title': instance.title,
+  'text': ?instance.text,
+  'optional': instance.optional,
+  'footnote': ?instance.footnote,
+  'nextButtonText': ?instance.nextButtonText,
+  'includeInstructions': instance.includeInstructions,
+  'includeResults': instance.includeResults,
+  'lengthOfTest': instance.lengthOfTest,
+  'numberOfTests': instance.numberOfTests,
+  'numberOfShapes': instance.numberOfShapes,
+  'waitTime': instance.waitTime,
+};
 
 RPContinuousVisualTrackingActivity _$RPContinuousVisualTrackingActivityFromJson(
   Map<String, dynamic> json,
@@ -541,35 +454,28 @@ RPContinuousVisualTrackingActivity _$RPContinuousVisualTrackingActivityFromJson(
       ..title = json['title'] as String
       ..text = json['text'] as String?
       ..optional = json['optional'] as bool
-      ..footnote = json['footnote'] as String?;
+      ..footnote = json['footnote'] as String?
+      ..nextButtonText = json['nextButtonText'] as String?;
 
 Map<String, dynamic> _$RPContinuousVisualTrackingActivityToJson(
   RPContinuousVisualTrackingActivity instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  val['title'] = instance.title;
-  writeNotNull('text', instance.text);
-  val['optional'] = instance.optional;
-  writeNotNull('footnote', instance.footnote);
-  val['includeInstructions'] = instance.includeInstructions;
-  val['includeResults'] = instance.includeResults;
-  val['lengthOfTest'] = instance.lengthOfTest;
-  val['numberOfTests'] = instance.numberOfTests;
-  val['amountOfDots'] = instance.amountOfDots;
-  val['amountOfTargets'] = instance.amountOfTargets;
-  val['dotSize'] = instance.dotSize;
-  val['trackingSpeed'] = instance.trackingSpeed.inMicroseconds;
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'title': instance.title,
+  'text': ?instance.text,
+  'optional': instance.optional,
+  'footnote': ?instance.footnote,
+  'nextButtonText': ?instance.nextButtonText,
+  'includeInstructions': instance.includeInstructions,
+  'includeResults': instance.includeResults,
+  'lengthOfTest': instance.lengthOfTest,
+  'numberOfTests': instance.numberOfTests,
+  'amountOfDots': instance.amountOfDots,
+  'amountOfTargets': instance.amountOfTargets,
+  'dotSize': instance.dotSize,
+  'trackingSpeed': instance.trackingSpeed.inMicroseconds,
+};
 
 RPVisualTrackingResult _$RPVisualTrackingResultFromJson(
   Map<String, dynamic> json,
@@ -589,24 +495,15 @@ RPVisualTrackingResult _$RPVisualTrackingResultFromJson(
 
 Map<String, dynamic> _$RPVisualTrackingResultToJson(
   RPVisualTrackingResult instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  writeNotNull('startDate', instance.startDate?.toIso8601String());
-  writeNotNull('endDate', instance.endDate?.toIso8601String());
-  val['results'] = instance.results;
-  val['stepTimes'] = instance.stepTimes.toJson();
-  val['interactions'] = instance.interactions.map((e) => e.toJson()).toList();
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'startDate': ?instance.startDate?.toIso8601String(),
+  'endDate': ?instance.endDate?.toIso8601String(),
+  'results': instance.results,
+  'stepTimes': instance.stepTimes.toJson(),
+  'interactions': instance.interactions.map((e) => e.toJson()).toList(),
+};
 
 RPFlankerResult _$RPFlankerResultFromJson(Map<String, dynamic> json) =>
     RPFlankerResult(identifier: json['identifier'] as String)
@@ -625,24 +522,16 @@ RPFlankerResult _$RPFlankerResultFromJson(Map<String, dynamic> json) =>
           .map((e) => Interaction.fromJson(e as Map<String, dynamic>))
           .toList();
 
-Map<String, dynamic> _$RPFlankerResultToJson(RPFlankerResult instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  writeNotNull('startDate', instance.startDate?.toIso8601String());
-  writeNotNull('endDate', instance.endDate?.toIso8601String());
-  val['results'] = instance.results;
-  val['stepTimes'] = instance.stepTimes.toJson();
-  val['interactions'] = instance.interactions.map((e) => e.toJson()).toList();
-  return val;
-}
+Map<String, dynamic> _$RPFlankerResultToJson(RPFlankerResult instance) =>
+    <String, dynamic>{
+      '__type': ?instance.$type,
+      'identifier': instance.identifier,
+      'startDate': ?instance.startDate?.toIso8601String(),
+      'endDate': ?instance.endDate?.toIso8601String(),
+      'results': instance.results,
+      'stepTimes': instance.stepTimes.toJson(),
+      'interactions': instance.interactions.map((e) => e.toJson()).toList(),
+    };
 
 RPPictureSequenceResult _$RPPictureSequenceResultFromJson(
   Map<String, dynamic> json,
@@ -662,24 +551,15 @@ RPPictureSequenceResult _$RPPictureSequenceResultFromJson(
 
 Map<String, dynamic> _$RPPictureSequenceResultToJson(
   RPPictureSequenceResult instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  writeNotNull('startDate', instance.startDate?.toIso8601String());
-  writeNotNull('endDate', instance.endDate?.toIso8601String());
-  val['results'] = instance.results;
-  val['stepTimes'] = instance.stepTimes.toJson();
-  val['interactions'] = instance.interactions.map((e) => e.toJson()).toList();
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'startDate': ?instance.startDate?.toIso8601String(),
+  'endDate': ?instance.endDate?.toIso8601String(),
+  'results': instance.results,
+  'stepTimes': instance.stepTimes.toJson(),
+  'interactions': instance.interactions.map((e) => e.toJson()).toList(),
+};
 
 RPVisualArrayChangeResult _$RPVisualArrayChangeResultFromJson(
   Map<String, dynamic> json,
@@ -699,24 +579,15 @@ RPVisualArrayChangeResult _$RPVisualArrayChangeResultFromJson(
 
 Map<String, dynamic> _$RPVisualArrayChangeResultToJson(
   RPVisualArrayChangeResult instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  writeNotNull('startDate', instance.startDate?.toIso8601String());
-  writeNotNull('endDate', instance.endDate?.toIso8601String());
-  val['results'] = instance.results;
-  val['stepTimes'] = instance.stepTimes.toJson();
-  val['interactions'] = instance.interactions.map((e) => e.toJson()).toList();
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'startDate': ?instance.startDate?.toIso8601String(),
+  'endDate': ?instance.endDate?.toIso8601String(),
+  'results': instance.results,
+  'stepTimes': instance.stepTimes.toJson(),
+  'interactions': instance.interactions.map((e) => e.toJson()).toList(),
+};
 
 RPWordRecallResult _$RPWordRecallResultFromJson(Map<String, dynamic> json) =>
     RPWordRecallResult(identifier: json['identifier'] as String)
@@ -735,24 +606,16 @@ RPWordRecallResult _$RPWordRecallResultFromJson(Map<String, dynamic> json) =>
           .map((e) => Interaction.fromJson(e as Map<String, dynamic>))
           .toList();
 
-Map<String, dynamic> _$RPWordRecallResultToJson(RPWordRecallResult instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  writeNotNull('startDate', instance.startDate?.toIso8601String());
-  writeNotNull('endDate', instance.endDate?.toIso8601String());
-  val['results'] = instance.results;
-  val['stepTimes'] = instance.stepTimes.toJson();
-  val['interactions'] = instance.interactions.map((e) => e.toJson()).toList();
-  return val;
-}
+Map<String, dynamic> _$RPWordRecallResultToJson(RPWordRecallResult instance) =>
+    <String, dynamic>{
+      '__type': ?instance.$type,
+      'identifier': instance.identifier,
+      'startDate': ?instance.startDate?.toIso8601String(),
+      'endDate': ?instance.endDate?.toIso8601String(),
+      'results': instance.results,
+      'stepTimes': instance.stepTimes.toJson(),
+      'interactions': instance.interactions.map((e) => e.toJson()).toList(),
+    };
 
 RPDelayedRecallResult _$RPDelayedRecallResultFromJson(
   Map<String, dynamic> json,
@@ -772,21 +635,12 @@ RPDelayedRecallResult _$RPDelayedRecallResultFromJson(
 
 Map<String, dynamic> _$RPDelayedRecallResultToJson(
   RPDelayedRecallResult instance,
-) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('__type', instance.$type);
-  val['identifier'] = instance.identifier;
-  writeNotNull('startDate', instance.startDate?.toIso8601String());
-  writeNotNull('endDate', instance.endDate?.toIso8601String());
-  val['results'] = instance.results;
-  val['stepTimes'] = instance.stepTimes.toJson();
-  val['interactions'] = instance.interactions.map((e) => e.toJson()).toList();
-  return val;
-}
+) => <String, dynamic>{
+  '__type': ?instance.$type,
+  'identifier': instance.identifier,
+  'startDate': ?instance.startDate?.toIso8601String(),
+  'endDate': ?instance.endDate?.toIso8601String(),
+  'results': instance.results,
+  'stepTimes': instance.stepTimes.toJson(),
+  'interactions': instance.interactions.map((e) => e.toJson()).toList(),
+};

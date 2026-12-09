@@ -1,3 +1,22 @@
+## 1.10.2
+
+### Added
+
+- CI/CD and automated release pipeline
+
+### Fixed
+
+- Fix [#42](https://github.com/carp-dk/cognition_package/issues/42): new `RPStroopEffectActivity.waitForAnswer` option which waits for the answer before showing the next word. Default is `false`, which keeps the fixed pace
+- Fix stroop word accepting multiple answers. Now each word takes one answer only
+- Fix timer logging missing words in the background when `includeResults: false` and quit half-way
+
+### Changed
+
+- Enabled SPM support for package
+- Updated example Android to AGP 9.3.1
+- Enabled built-in kotlin for example app
+- Removed pods from example app
+
 ## 1.10.1
 
 - fix: if every correct Flanker swipe was on the same kind of card (all congruent or all incongruent - a coin flip with 2 correct swipes), the other mean was `NaN` and JSON encoding of the result crashed (`Converting object to an encodable object failed: Instance of 'Measurement'`). An empty mean is now 0; the score is unchanged (0, as before).
